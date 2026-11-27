@@ -513,7 +513,7 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Tirercloud</title>
-<meta name="tc-version" content="2026.11.27-33">
+<meta name="tc-version" content="2026.11.28-34">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -1820,6 +1820,15 @@ html.dark .gv-art{background:radial-gradient(circle at 50% 35%,#f4f4f5,#c4c4ca)}
 /* NFT gifts: dark backdrop everywhere (hero, viewer, chat) — also in dark theme */
 html .gf-hero.nft,html.dark .gf-hero.nft,html .gv-art.nft,html.dark .gv-art.nft,html .bubble.gift.nft .gm-art,html.dark .bubble.gift.nft .gm-art{background:radial-gradient(circle at 50% 35%,#3a3a42,#0c0c0f)}
 html .gf-hero.nft,html .gv-art.nft{box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+
+/* media bubbles: one column, quote/reactions never stretch or push the photo aside */
+.bubble.media{flex-wrap:nowrap!important;flex-direction:column!important;align-items:stretch;width:fit-content;max-width:min(72%,340px)}
+.bubble.media>*{flex:0 0 auto!important;min-height:0}
+.bubble.media>.rq{flex:0 0 auto!important;width:auto;max-width:100%;align-self:stretch;margin:4px 4px 2px}
+.bubble.media>img,.bubble.media>video{align-self:center;max-width:100%}
+.bubble.media.video{max-width:min(72%,340px)}
+.bubble.media>.meta{align-self:flex-end}
+@media (max-width:720px){.bubble.media,.bubble.media.video{max-width:84%}}
 </style>
 </head>
 <body>
@@ -2018,7 +2027,7 @@ html .gf-hero.nft,html .gv-art.nft{box-shadow:0 14px 40px rgba(0,0,0,.35),inset 
       <button type="button" class="btn btn-danger btn-sm fx-spring" id="deleteAccBtn" data-action="delete-account"><i data-ic="trash"></i><span data-i18n="deleteAccount"></span></button></div>
     </div>
     <p class="set-note" data-i18n="settingsNote"></p>
-    <p class="app-ver" id="appVer">Tirercloud · 2026.11.27-33</p>
+    <p class="app-ver" id="appVer">Tirercloud · 2026.11.28-34</p>
    </div></div>
   </section>
 
@@ -5580,7 +5589,7 @@ function gfViewOpen(v){
 }
 function gfViewClose(){const m=$('#gfView');if(m)m.hidden=true;GF.view=null;}
 function gfViewItem(uid,id){const list=GF.lists[uid]||[];const x=list.find(y=>y.id===id);if(!x)return;
- gfViewOpen({gift:x.gift,price:x.price,ts:x.ts,note:x.owner===S.me?x.note:'',anon:x.anon,fromName:gfFromName(x),sentByMe:x.from===S.me&&x.owner!==S.me,item:x});}
+ gfViewOpen({gift:x.gift,price:x.price,ts:x.ts,note:x.note||'',anon:x.anon,fromName:gfFromName(x),sentByMe:x.from===S.me&&x.owner!==S.me,item:x});}
 async function gfViewFromMsg(id){
  const c=getChat(S.chatId);const m=c&&findMsg(c,id);if(!m)return;const gd=gfParse(m.text);const mine=m.from===S.me;
  const base={gift:gd.g,price:gd.p,ts:m.ts,note:gd.n,anon:gd.a,sentByMe:mine,fromName:mine?'':(gd.a?t('gf_anon'):((userById(m.from)||{}).name||''))};
