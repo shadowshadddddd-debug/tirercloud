@@ -1366,7 +1366,7 @@ html.dark .tg-tap{background:linear-gradient(155deg,#90909a 0%,#62626b 52%,#4a4a
 .them .rx-chip.mine{background:var(--page-accent);color:var(--page-on-accent)}
 .me .rx-chip.mine{background:var(--page-on-accent);color:var(--page-accent)}
 .rx-chip:active{transform:scale(.9)}
-.rx-chip.pop{animation:rxPop .42s cubic-bezier(.3,1.6,.5,1)}
+.rx-chip.fx-bounce{animation:rxPop .42s cubic-bezier(.3,1.6,.5,1)}
 @keyframes rxPop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 .rq{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:1 1 100%;min-width:0;max-width:100%;margin:0 0 4px;padding:5px 10px;border:0;border-left:3px solid currentColor;border-radius:8px;background:rgba(127,127,127,.15);color:inherit;text-align:left;cursor:pointer;font-size:13px;line-height:1.3}
 .them .rq{border-left-color:var(--page-accent)}
@@ -1474,7 +1474,7 @@ html.kb-tight .msgs{padding-top:6px}
 .fd-like.on,.fd-c-like.on{color:var(--page-text)}
 .fd-like.on .fd-heart path,.fd-c-like.on .fd-heart path{fill:currentColor}
 html.tinted .fd-like.on,html.tinted .fd-c-like.on{color:var(--page-accent)}
-.fd-like.pop .fd-heart,.fd-c-like.pop .fd-heart{animation:fdPop .5s cubic-bezier(.3,1.6,.5,1)}
+.fd-like.fx-bounce .fd-heart,.fd-c-like.fx-bounce .fd-heart{animation:fdPop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes fdPop{0%{transform:scale(1)}25%{transform:scale(.7)}60%{transform:scale(1.32)}100%{transform:scale(1)}}
 .fd-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:46px 16px}
 .fd-empty>.ic{width:38px;height:38px;color:var(--page-muted)}
@@ -1599,6 +1599,11 @@ html.dark .fab-down{box-shadow:0 6px 20px rgba(0,0,0,.55)}
 .fab-badge{position:absolute;top:-7px;left:50%;transform:translateX(-50%);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--page-accent);color:var(--page-on-accent);font-size:11px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums;border:2px solid var(--page-bg)}
 .fab-badge[hidden]{display:none}
 @media (max-width:720px){.fab-down{right:12px;width:44px;height:44px}}
+
+/* feed actions — fixes */
+.fd-acts{flex-wrap:nowrap;min-width:0}
+.fd-act{position:relative;flex:none}
+@media (hover:none){.fd-act:not(.fd-views):hover{background:none;color:var(--page-muted)}.fd-like.on:hover{color:var(--page-text)}html.tinted .fd-like.on:hover{color:var(--page-accent)}.fd-c-like:hover{background:none}}
 </style>
 </head>
 <body>
@@ -2420,7 +2425,9 @@ const getChat=id=>id?D.convs[id]||null:null;
 /* ========== feedback: spring, burst, sound, toast ========== */
 function spring(el){if(!el||reduceMotion())return;el.classList.remove('springing');void el.offsetWidth;el.classList.add('springing');}
 document.addEventListener('animationend',e=>{if(e.animationName==='spring'||e.animationName==='shake')e.target.classList.remove('springing','shake');
- else if((e.animationName==='msgIn'||e.animationName==='msgInMe')&&e.target.classList)e.target.classList.remove('appear');});
+ else if((e.animationName==='msgIn'||e.animationName==='msgInMe')&&e.target.classList)e.target.classList.remove('appear');
+ else if(e.animationName==='rxPop'&&e.target.classList)e.target.classList.remove('fx-bounce');
+ else if(e.animationName==='fdPop'&&e.target.closest){const b=e.target.closest('.fx-bounce');if(b)b.classList.remove('fx-bounce');}});
 function burst(el,count){
  if(!el||reduceMotion()||!el.getBoundingClientRect)return;
  const fx=$('#fx');const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const n=count||8;
@@ -3159,7 +3166,7 @@ function paintReacts(el,id,pop){
   else{const meta=bub.querySelector(':scope > .meta');bub.insertBefore(row,meta||null);}}
  bub.classList.add('has-rx');
  if(row._h===html)return;row._h=html;row.innerHTML=html;
- if(pop&&!reduceMotion()){const ch=row.querySelector('.rx-chip[data-e="'+pop+'"]');if(ch){ch.classList.remove('pop');void ch.offsetWidth;ch.classList.add('pop');}}
+ if(pop&&!reduceMotion()){const ch=row.querySelector('.rx-chip[data-e="'+pop+'"]');if(ch){ch.classList.remove('fx-bounce');void ch.offsetWidth;ch.classList.add('fx-bounce');}}
 }
 function repaintReacts(id,pop){if(!S.chatId)return;const el=msgElById(id);if(el)paintReacts(el,id,pop);}
 async function fetchReacts(ids,repaint){
@@ -4666,7 +4673,7 @@ function fdRenderList(){if(S.view!=='feed'||!FD.rendered)return;const q=FD.q.tri
 function fdRefreshAll(){if(S.view==='feed')fdRenderList();const pl=$('.fd-plist');if(pl)fdFillProfile($('#profileBody'),true);}
 function fdTickTimes(){$$('[data-fd-ts]').forEach(el=>{el.textContent=fdAgo(+el.dataset.fdTs);});}
 /* likes with an impact */
-function fdImpact(btn){if(!btn||reduceMotion())return;btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');burst(btn.querySelector('.fd-heart')||btn,8);}
+function fdImpact(btn){if(!btn||reduceMotion())return;btn.classList.remove('fx-bounce');void btn.offsetWidth;btn.classList.add('fx-bounce');burst(btn.querySelector('.fd-heart')||btn,8);}
 async function fdLike(id,btn){
  const p=FD.posts[id];if(!p||!S.me||FD.likeBusy.has(id))return;if(!fdVisible(p)){toast(t('fd_blocked'),'err');return;}
  const on=!FD.myLikes.has(id);if(on)FD.myLikes.add(id);else FD.myLikes.delete(id);p.likes=Math.max(0,p.likes+(on?1:-1));fdPaint(id);
