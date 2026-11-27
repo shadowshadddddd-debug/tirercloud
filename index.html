@@ -513,6 +513,8 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Tirercloud</title>
+<meta name="tc-version" content="2026.11.27-30">
+<meta http-equiv="Cache-Control" content="no-cache">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -1604,6 +1606,13 @@ html.dark .fab-down{box-shadow:0 6px 20px rgba(0,0,0,.55)}
 .fd-acts{flex-wrap:nowrap;min-width:0}
 .fd-act{position:relative;flex:none}
 @media (hover:none){.fd-act:not(.fd-views):hover{background:none;color:var(--page-muted)}.fd-like.on:hover{color:var(--page-text)}html.tinted .fd-like.on:hover{color:var(--page-accent)}.fd-c-like:hover{background:none}}
+
+/* never let action buttons float out of their row */
+.fd-acts>.fd-act,.fd-c-acts>.fd-c-like,.rx-row>.rx-chip{position:relative!important;inset:auto!important;z-index:auto!important;box-shadow:none!important}
+.fd-acts>.fd-act{background:transparent}
+.fd-acts>.fd-act:not(.fd-views):hover{background:var(--page-surface)}
+@media (hover:none){.fd-acts>.fd-act:not(.fd-views):hover{background:transparent}}
+.app-ver{font-size:12px;color:var(--page-muted);margin-top:6px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1801,6 +1810,7 @@ html.dark .fab-down{box-shadow:0 6px 20px rgba(0,0,0,.55)}
       <button type="button" class="btn btn-danger btn-sm fx-spring" id="deleteAccBtn" data-action="delete-account"><i data-ic="trash"></i><span data-i18n="deleteAccount"></span></button></div>
     </div>
     <p class="set-note" data-i18n="settingsNote"></p>
+    <p class="app-ver" id="appVer">Tirercloud · 2026.11.27-30</p>
    </div></div>
   </section>
 
