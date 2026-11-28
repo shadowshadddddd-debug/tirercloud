@@ -513,7 +513,7 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Tirercloud</title>
-<meta name="tc-version" content="2026.11.28-42">
+<meta name="tc-version" content="2026.11.29-44">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -801,8 +801,9 @@ button,input,textarea,select{font:inherit;color:inherit}
 .p-bio{margin-top:14px;font-weight:600}
 .p-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
 .p-actions .btn{min-width:220px}
-.tabs{display:flex;border-bottom:1px solid var(--page-border);margin-top:30px}
-.tab{flex:1;height:50px;border:0;background:none;font-weight:700;color:var(--page-muted);cursor:pointer;position:relative;transition:color .15s}
+.tabs{display:flex;border-bottom:1px solid var(--page-border);margin-top:30px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;height:50px;border:0;background:none;font-weight:700;color:var(--page-muted);cursor:pointer;position:relative;transition:color .15s;white-space:nowrap}
 .tab:hover{color:var(--page-text)}
 .tab.active{color:var(--page-text)}
 .tab.active::after{content:'';position:absolute;left:18%;right:18%;bottom:-1px;height:2.5px;background:var(--page-text);border-radius:2px}
@@ -890,6 +891,8 @@ button,input,textarea,select{font:inherit;color:inherit}
  .m-head{display:flex}
  .list-head{padding:12px 16px}
  .profile-top,.edit-grid{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .tabs{justify-content:flex-start}
+ .tab{flex:0 0 auto;padding:0 16px;font-size:14.5px}
  .edit-grid .fields{width:100%;text-align:left}
  .p-line,.p-actions{justify-content:center}
  .p-actions .btn{width:100%}
@@ -2076,7 +2079,7 @@ html .gf-hero.nft,html .gv-art.nft{box-shadow:0 14px 40px rgba(0,0,0,.35),inset 
       <button type="button" class="btn btn-danger btn-sm fx-spring" id="deleteAccBtn" data-action="delete-account"><i data-ic="trash"></i><span data-i18n="deleteAccount"></span></button></div>
     </div>
     <p class="set-note" data-i18n="settingsNote"></p>
-    <p class="app-ver" id="appVer">Tirercloud · 2026.11.28-42</p>
+    <p class="app-ver" id="appVer">Tirercloud · 2026.11.29-44</p>
    </div></div>
   </section>
 
