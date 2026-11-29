@@ -513,7 +513,7 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Tirercloud</title>
-<meta name="tc-version" content="2026.11.29-58">
+<meta name="tc-version" content="2026.11.29-60">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -2058,6 +2058,9 @@ html.no-motion .nm-anim,html.no-motion .nb>*,html.no-motion .nx-pulse,html.no-mo
 .p-name .nm{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 .p-name .nb{width:.95em;height:.95em}
 .p-card.has-pbg{position:relative;isolation:isolate}
+.p-body{position:relative;display:flow-root}
+.p-body.has-pbg,.ps-card-body.has-pbg{isolation:isolate}
+.p-body.has-pbg .pbg-l,.p-body.has-pbg .pbg-pat{border-radius:0}
 .has-pbg .p-info{position:relative}
 .pbg-l{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
 .pbg-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -2097,7 +2100,24 @@ html.no-motion .nm-anim,html.no-motion .nb>*,html.no-motion .nx-pulse,html.no-mo
 .ps-foot .btn{flex:1;min-width:0}
 .ps-foot .btn span{overflow:hidden;text-overflow:ellipsis}
 .ps-prev{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-.ps-card{padding:18px 16px;border-radius:18px}
+.ps-card{padding:0;border-radius:18px}
+.ps-card .p-banner{height:64px}
+.ps-card-body{position:relative;padding:14px 16px 16px}
+.ps-card-body .ps-card-in{margin-top:-40px}
+.ps-card-body .ps-card-in .av{box-shadow:0 0 0 4px var(--page-bg)}
+.ps-card.has-pbg .ps-card-body .ps-card-in .av{box-shadow:none}
+.ps-card-body .ps-card-txt{padding-top:34px}
+.ps-bnm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ps-bnm button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border:1.5px solid var(--page-border);border-radius:12px;background:var(--page-surface);color:var(--page-text);font-weight:700;font-size:13px;cursor:pointer;min-width:0;transition:transform .15s,border-color .15s}
+.ps-bnm button:active{transform:scale(.96)}
+.ps-bnm button.on{border-color:var(--page-text);box-shadow:inset 0 0 0 1px var(--page-text)}
+.ps-bnm-pic{display:flex;flex-direction:column;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--page-border)}
+.ps-bnm-pic i{display:block;height:40%;background:color-mix(in srgb,var(--page-accent) 16%,var(--page-surface-2))}
+.ps-bnm-pic b{display:block;flex:1;background:linear-gradient(135deg,#7f00ff,#e100ff)}
+.ps-bnm-pic.full{background:linear-gradient(135deg,#7f00ff,#e100ff)}
+.ps-bnm-pic.full i,.ps-bnm-pic.full b{background:transparent}
+.ps-bnm-pic.full i{border-bottom:1px dashed rgba(255,255,255,.55)}
+.ps-bnm span{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-card-in{position:relative;display:flex;align-items:center;gap:14px;min-width:0}
 .ps-card-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
 .ps-card-name{font-size:20px;font-weight:800;min-width:0;color:var(--page-text)}
@@ -2395,7 +2415,7 @@ html.no-motion.pth-anim body,html.no-motion .pth-mini-anim{animation:none}
       <button type="button" class="btn btn-danger btn-sm fx-spring" id="deleteAccBtn" data-action="delete-account"><i data-ic="trash"></i><span data-i18n="deleteAccount"></span></button></div>
     </div>
     <p class="set-note" data-i18n="settingsNote"></p>
-    <p class="app-ver" id="appVer">Tirercloud · 2026.11.29-58</p>
+    <p class="app-ver" id="appVer">Tirercloud · 2026.11.29-60</p>
    </div></div>
   </section>
 
@@ -2789,7 +2809,7 @@ const I18N={
   ps_bg_none:'Обычный',ps_bg_img:'Картинка',ps_bg_pick:'Выбрать картинку',ps_bg_change:'Другая картинка',
   ps_bg_hint:'JPG, PNG или WEBP до 15 МБ (сожмётся), GIF до 5 МБ. Картинка начинает загружаться сразу после выбора. Фон виден всем в карточке твоего профиля.',ps_bg_none_hint:'Обычная карточка профиля, как у всех.',
   ps_zoom:'Масштаб',ps_posx:'По горизонтали',ps_posy:'По вертикали',ps_dim:'Затемнение',ps_blur:'Размытие',
-  ps_pattern:'Узор поверх фона',ps_pat_none:'Без узора',ps_pat_op:'Яркость узора',
+  ps_pattern:'Узор поверх фона',ps_bn_lbl:'Баннер',ps_bn_full:'Фон закрывает',ps_bn_half:'Баннер виден',ps_bn_full_hint:'Фон заливает всю карточку вместе с баннером. Если у баннера стоит фото или видео, оно остаётся поверх фона.',ps_bn_half_hint:'Баннер остаётся таким, как в «Изменить профиль», а фон начинается под ним.',ps_pat_none:'Без узора',ps_pat_op:'Яркость узора',
   ps_pat_dots:'Точки',ps_pat_grid:'Сетка',ps_pat_diag:'Полоски',ps_pat_waves:'Волны',ps_pat_zigzag:'Зигзаг',ps_pat_stars:'Звёзды',ps_pat_hearts:'Сердечки',ps_pat_cross:'Крестики',ps_pat_circles:'Круги',ps_pat_tri:'Треугольники',ps_pat_confetti:'Конфетти',ps_pat_sparkle:'Искорки',
   ps_fr_none:'Без рамки',ps_fr_anim:'Вращение',ps_fr_none_hint:'Аватарка без рамки, как у всех.',ps_fr_w:'Толщина',ps_fr_w1:'Тонкая',ps_fr_w2:'Средняя',ps_fr_w3:'Толстая',
   ps_fr_hint:'Рамка видна вокруг твоей аватарки в чатах, списках и профиле.',
@@ -3000,7 +3020,7 @@ const I18N={
   ps_bg_none:'Default',ps_bg_img:'Image',ps_bg_pick:'Choose image',ps_bg_change:'Change image',
   ps_bg_hint:'JPG, PNG or WEBP up to 15 MB (will be compressed), GIF up to 5 MB. The upload starts right after you pick the image. Everyone sees it on your profile card.',ps_bg_none_hint:'Regular profile card, like everyone else.',
   ps_zoom:'Zoom',ps_posx:'Horizontal',ps_posy:'Vertical',ps_dim:'Dim',ps_blur:'Blur',
-  ps_pattern:'Pattern over the background',ps_pat_none:'No pattern',ps_pat_op:'Pattern strength',
+  ps_pattern:'Pattern over the background',ps_bn_lbl:'Banner',ps_bn_full:'Background covers',ps_bn_half:'Banner visible',ps_bn_full_hint:'The background fills the whole card including the banner. A banner photo or video stays on top of the background.',ps_bn_half_hint:'The banner stays as set in Edit profile, and the background starts below it.',ps_pat_none:'No pattern',ps_pat_op:'Pattern strength',
   ps_pat_dots:'Dots',ps_pat_grid:'Grid',ps_pat_diag:'Stripes',ps_pat_waves:'Waves',ps_pat_zigzag:'Zigzag',ps_pat_stars:'Stars',ps_pat_hearts:'Hearts',ps_pat_cross:'Crosses',ps_pat_circles:'Circles',ps_pat_tri:'Triangles',ps_pat_confetti:'Confetti',ps_pat_sparkle:'Sparkles',
   ps_fr_none:'No frame',ps_fr_anim:'Spinning',ps_fr_none_hint:'Avatar without a frame, like everyone else.',ps_fr_w:'Thickness',ps_fr_w1:'Thin',ps_fr_w2:'Medium',ps_fr_w3:'Thick',
   ps_fr_hint:'The frame shows around your avatar in chats, lists and your profile.',
@@ -3246,7 +3266,7 @@ function psNorm(r){
   else if(g.m==='grad'){const c=psCols(g.c,2,5);if(c)nb={m:'grad',c:c,a:psNum(g.a,0,360,135)};}
   else if(g.m==='anim'){const c=psCols(g.c,2,5);if(c)nb={m:'anim',c:c,s:psNum(g.s,3,30,12)};}
   else if(g.m==='img'&&typeof g.p==='string'&&PS_PATH.test(g.p)&&g.p.indexOf('/bg-')===36){nb={m:'img',p:g.p,z:psNum(g.z,100,300,100),x:psNum(g.x,0,100,50),y:psNum(g.y,0,100,50),d:psNum(g.d,0,85,30)};const bl=psNum(g.b,0,20,0);if(bl)nb.b=bl;}
-  if(nb){if(PS_PATTERNS.indexOf(g.pt)>-1){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}o.bg=nb;}
+  if(nb){if(PS_PATTERNS.indexOf(g.pt)>-1){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}if(g.bn==='half')nb.bn='half';o.bg=nb;}
  }
  const fr=r.fr;
  if(fr&&typeof fr==='object'){
@@ -3312,6 +3332,8 @@ function psBgParts(bg){
  }
  return null;
 }
+/* режим фона: полностью (вместе с баннером, по умолчанию) или половина (баннер свой, фон под ним) */
+const psBgHalf=bg=>!!(bg&&bg.bn==='half');
 const psProfileBg=u=>{const st=psStyleOf(u);return (st&&st.bg&&!blockedMe(u.id))?psBgParts(st.bg):null;};
 /* рамка аватарки: класс и переменные для обёртки */
 function psFrameAttrs(fr){
@@ -5069,13 +5091,14 @@ function renderProfile(){
  else if(S.pendingAdd.has(u.id))action='<button type="button" class="btn btn-primary" disabled><span class="spin" aria-hidden="true"></span>'+escH(t('adding'))+'</button>';
  else action='<button type="button" class="btn btn-primary fx-spring" data-action="add-user" data-user="'+escH(u.id)+'">'+ic('userPlus')+escH(t('add'))+'</button>';
  if(!isSelf&&iBlocked(u.id))action='<button type="button" class="btn btn-primary fx-spring fx-burst" data-action="unblock" data-user="'+escH(u.id)+'">'+ic('ban')+escH(t('unblock'))+'</button>';
- const pbg=psProfileBg(u),bnO=bannerOf(u);
+ const pbg=psProfileBg(u),bnO=bannerOf(u),half=!!pbg&&psBgHalf(psStyleOf(u).bg),full=!!pbg&&!half;
  let bnH=bnO.url?'<div class="vw-bn" role="button" tabindex="0" data-action="view-banner" data-user="'+escH(u.id)+'" aria-label="'+escH(t('vw_expand'))+'">'+bannerHtml(bnO)+'</div>':bannerHtml(bnO);
- if(pbg&&!bnO.url&&!validColor(bnO.color))bnH=bnH.replace('class="p-banner"','class="p-banner bn-clear"');
- const html='<div class="p-card'+(pbg?pbg.cls:'')+'"'+(pbg&&pbg.style?' style="'+pbg.style+'"':'')+'>'+(pbg?pbg.layers:'')+bnH+
+ if(full&&!bnO.url)bnH=bnH.replace(/class="p-banner"( style="[^"]*")?/,'class="p-banner bn-clear"');
+ const html='<div class="p-card'+(full?pbg.cls:half?' p-card-bg':'')+'"'+(full&&pbg.style?' style="'+pbg.style+'"':'')+'>'+(full?pbg.layers:'')+bnH+
+  '<div class="p-body'+(half?pbg.cls:'')+'"'+(half&&pbg.style?' style="'+pbg.style+'"':'')+'>'+(half?pbg.layers:'')+
   '<div class="p-head"><div class="big-av p-av"><span class="vw-av" role="button" tabindex="0" data-action="view-avatar" data-user="'+escH(u.id)+'" aria-label="'+escH(t('vw_expand'))+'">'+avatarHtml(u,150)+'</span>'+(isSelf?'<button type="button" class="cam-btn fx-spring" data-action="avatar-pick" aria-label="'+escH(t('changeAvatar'))+'" title="'+escH(t('changeAvatar'))+'">'+ic('camera')+'</button>':'')+'</div></div>'+
   '<div class="p-info"><div class="p-name">'+nameHtml(u)+'</div><div class="p-line"><span class="p-handle">@'+escH(u.handle)+'</span><span class="status-pill'+(online?'':' off')+'">'+escH(statusText(u.id))+'</span></div>'+
-  '<p class="p-bio">'+(u.bio?escH(u.bio):'<span class="muted">'+escH(t('noBio'))+'</span>')+'</p><div class="p-actions">'+action+'</div></div></div>'+
+  '<p class="p-bio">'+(u.bio?escH(u.bio):'<span class="muted">'+escH(t('noBio'))+'</span>')+'</p><div class="p-actions">'+action+'</div></div></div></div>'+
   '<div class="tabs" role="tablist">'+['posts','media','music','about','gifts'].map(k=>'<button type="button" class="tab'+(S.profileTab===k?' active':'')+'" role="tab" aria-selected="'+(S.profileTab===k)+'" data-action="tab" data-tab="'+k+'">'+escH(t(k))+'</button>').join('')+'</div>'+
   '<div class="tab-panel" role="tabpanel">'+tabContent(isSelf,u)+'</div>';
  setHtml(body,html);
@@ -6942,7 +6965,7 @@ function psOpen(tab){
  if(!S.me)return;
  if(!isPremium(meU())){toast(t('ps_need_prm'));prmOpen();return;}
  if(PRM.open)prmClose();
- psRevoke();PS.sess=(PS.sess||0)+1;PS.open=true;PS.busy=false;PS.touched=false;PS.lastImg=null;PS.d=psDraftFrom(meU().style);
+ psRevoke();PS.sess=(PS.sess||0)+1;PS.open=true;PS.busy=false;PS.touched=false;PS.lastImg=null;PS.d=psDraftFrom(meU().style);PS.bnHalf=psBgHalf(PS.d.bg);
  if(tab&&['badge','name','bg','frame','theme'].indexOf(tab)>-1)PS.tab=tab;
  psRender();
  const m=$('#psModal');closePops();m.hidden=false;if(!reduceMotion()){m.classList.remove('show');void m.offsetWidth;m.classList.add('show');}
@@ -6966,9 +6989,13 @@ function psPreviewHtml(){
  const me=meU()||{id:'',name:'',handle:''};
  const st=psDraftView();
  const fake=Object.assign({},me,{style:st,premiumUntil:Date.now()+864e5});
- const pb=psBgParts(st.bg);
- return '<div class="p-card ps-card'+(pb?pb.cls:'')+'"'+(pb&&pb.style?' style="'+pb.style+'"':'')+'>'+(pb?pb.layers:'')+
-  '<div class="ps-card-in">'+avatarHtml(fake,64)+'<div class="ps-card-txt"><div class="ps-card-name">'+nameHtml(fake)+'</div><div class="p-handle">@'+escH(fake.handle||'')+'</div></div></div></div>'+
+ const pb=psBgParts(st.bg),half=!!pb&&psBgHalf(st.bg),full=!!pb&&!half;
+ let bn={color:null,url:null,kind:'image'};try{bn=bannerOf(me)||bn;}catch(e){}
+ let bnH=bannerHtml(bn,'');
+ if(full&&!(bn&&bn.url))bnH=bnH.replace(/class="p-banner"( style="[^"]*")?/,'class="p-banner bn-clear"');
+ return '<div class="p-card ps-card'+(full?pb.cls:'')+'"'+(full&&pb.style?' style="'+pb.style+'"':'')+'>'+(full?pb.layers:'')+bnH+
+  '<div class="ps-card-body'+(half?pb.cls:'')+'"'+(half&&pb.style?' style="'+pb.style+'"':'')+'>'+(half?pb.layers:'')+
+  '<div class="ps-card-in">'+avatarHtml(fake,64)+'<div class="ps-card-txt"><div class="ps-card-name">'+nameHtml(fake)+'</div><div class="p-handle">@'+escH(fake.handle||'')+'</div></div></div></div></div>'+
   '<div class="ps-row">'+avatarHtml(fake,38)+'<div class="ps-row-main"><div class="ps-row-name">'+nameHtml(fake)+'</div><div class="ps-row-sub">'+escH(t('ps_prev_msg'))+'</div></div></div>';
 }
 function psPaintPreview(){const p=$('#psPrev');if(p)p.innerHTML=psPreviewHtml();}
@@ -7046,6 +7073,12 @@ function psPatternPicker(g){
  if(cur)h+=psRange('bo',t('ps_pat_op'),psNum(g.po,4,60,18),4,60,'%');
  return h+'</div>';
 }
+function psBannerModePicker(g){
+ const half=psBgHalf(g);
+ return '<div class="ps-sec"><div class="ps-lbl">'+escH(t('ps_bn_lbl'))+'</div><div class="ps-bnm" role="radiogroup" aria-label="'+escH(t('ps_bn_lbl'))+'">'+
+  [['full',!half],['half',half]].map(x=>'<button type="button" role="radio" aria-checked="'+x[1]+'" class="fx-spring'+(x[1]?' on':'')+'" data-action="ps-bnm" data-v="'+x[0]+'"><span class="ps-bnm-pic '+x[0]+'" aria-hidden="true"><i></i><b></b></span><span>'+escH(t(x[0]==='half'?'ps_bn_half':'ps_bn_full'))+'</span></button>').join('')+
+  '</div><div class="field-hint">'+escH(t(half?'ps_bn_half_hint':'ps_bn_full_hint'))+'</div></div>';
+}
 function psBgPane(){
  const g=PS.d.bg;const m=g?g.m:'none';
  let h='<div class="ps-sec"><div class="seg wrap ps-seg">'+
@@ -7061,6 +7094,7 @@ function psBgPane(){
  }
  else h+='<div class="field-hint">'+escH(t('ps_bg_none_hint'))+'</div>';
  h+='</div>';
+ if(g)h+=psBannerModePicker(g);
  if(g)h+=psPatternPicker(g);
  return h;
 }
@@ -7118,10 +7152,11 @@ function psSetNameMode(m){
  if(n.m==='grad'){n.a=psNum(n.a,0,360,90);delete n.s;}else if(n.m==='anim'){n.s=psNum(n.s,2,20,6);delete n.a;}else{delete n.a;delete n.s;}
  psRender();
 }
-function psBgCarry(g,nb){if(g&&g.pt){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}return nb;}
+function psBgCarry(g,nb){if(g&&g.pt){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}const h=g?g.bn==='half':!!PS.bnHalf;if(h)nb.bn='half';else delete nb.bn;return nb;}
 function psSetBgMode(m){
  if(!PS.d)return;const g=PS.d.bg;
  if(g&&g.m==='img')PS.lastImg=g;
+ if(g)PS.bnHalf=g.bn==='half';
  const prev=g&&g.c?g.c:[];
  if(m==='none')PS.d.bg=null;
  else if(m==='color')PS.d.bg=psBgCarry(g,{m:'color',c:[prev[0]||PS_BG_COLORS[2]]});
@@ -7247,7 +7282,7 @@ async function psBuildOut(){
   else if(g.m==='anim')nb={m:'anim',c:g.c.slice(),s:psNum(g.s,3,30,12)};
   else if(g.m==='img'){let p=g.p||null;if(g.local&&PS.files.bg)p=await psEnsureUploaded('bg');
    if(p){nb={m:'img',p:p,z:psNum(g.z,100,300,100),x:psNum(g.x,0,100,50),y:psNum(g.y,0,100,50),d:psNum(g.d,0,85,30)};const bl=psNum(g.b,0,20,0);if(bl)nb.b=bl;}}
-  if(nb){if(g.pt){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}out.bg=nb;}
+  if(nb){if(g.pt){nb.pt=g.pt;nb.po=psNum(g.po,4,60,18);}if(g.bn==='half')nb.bn='half';out.bg=nb;}
  }
  const f=d.fr;
  if(f){out.fr={m:f.m,c:f.c.slice(),w:psNum(f.w,1,3,2)};if(f.m==='anim')out.fr.s=psNum(f.s,2,20,4);}
@@ -7297,13 +7332,14 @@ Object.assign(ACTIONS,{
  'ps-bmode':a=>psSetBgMode(a.dataset.v),
  'ps-fmode':a=>psSetFrameMode(a.dataset.v),
  'ps-fw':a=>{if(PS.d&&PS.d.fr){PS.d.fr.w=psNum(a.dataset.v,1,3,2);psRender();}},
+ 'ps-bnm':a=>{const g=PS.d&&PS.d.bg;if(!g)return;const v=a.dataset.v;if(v==='half')g.bn='half';else if(v==='full')delete g.bn;else return;PS.bnHalf=v==='half';psRender();},
  'ps-pat':a=>{const g=PS.d&&PS.d.bg;if(!g)return;const v=a.dataset.v||'';if(v&&PS_PATTERNS.indexOf(v)<0)return;if(v){g.pt=v;g.po=psNum(g.po,4,60,18);}else{delete g.pt;delete g.po;}psRender();},
  'ps-col':a=>psSetSolid(a.dataset.p,a.dataset.v,true),
  'ps-grad':a=>{const g=PS_GRADS[+a.dataset.i],o=psTarget(a.dataset.p);if(g&&o){o.c=g.slice();psRender();}},
  'ps-gc-add':a=>{const o=psTarget(a.dataset.p);if(o&&o.c&&o.c.length<5){o.c.push(o.c[0]===o.c[o.c.length-1]?'#ffffff':o.c[0]);psRender();}},
  'ps-gc-del':a=>{const o=psTarget(a.dataset.p);if(o&&o.c&&o.c.length>2){o.c.pop();psRender();}},
  'ps-bg-up':()=>{const f=$('#psFileBg');if(f){f.value='';f.click();}},
- 'ps-reset':()=>{if(!PS.d)return;psRevoke();PS.lastImg=null;PS.d=psDraftFrom(null);psRender();toast(t('ps_reset_hint'));},
+ 'ps-reset':()=>{if(!PS.d)return;psRevoke();PS.lastImg=null;PS.d=psDraftFrom(null);PS.bnHalf=false;psRender();toast(t('ps_reset_hint'));},
  'ps-save':()=>psSave(),
  'pth-set':a=>psSetTheme(a.dataset.v||'')
 });
